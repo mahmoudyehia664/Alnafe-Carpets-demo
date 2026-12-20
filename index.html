@@ -399,6 +399,50 @@ footer .cl a>span:only-child{grid-column:1/-1;text-align:start}
  .full .top img{aspect-ratio:auto;max-height:52vh}
 }
 @media(max-width:900px){.reel{padding:20px 0}.reel .rl{gap:12px}.rt p{font-size:15px;line-height:1.7}.rv{max-height:360px}}
+
+/* ===== v18: إصلاح الفوتر والشريط السفلي ===== */
+footer .w{grid-template-columns:1.4fr 1fr 1fr 1.5fr;gap:32px 40px}
+footer .w>div{min-width:0}
+footer .cl li{margin:0;border-bottom:1px solid #1f1b13}
+footer .cl li:last-child{border-bottom:0}
+footer .cl a,footer .cl li.fa{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:6px 0}
+footer .cl a>span:first-child,footer .cl li.fa>span:first-child{color:#a89d80;flex:none;font-size:14px}
+footer .cl a>span:last-child:not(:only-child){overflow-wrap:normal;white-space:nowrap;text-align:end;color:#eadfc5;font-size:15px;unicode-bidi:isolate}
+footer .cl li.fa>span:last-child{text-align:end;color:#eadfc5;font-size:15px}
+footer .cl a.lk{justify-content:flex-start;color:var(--gold)}
+footer .cl a.lk>span:first-child{color:var(--gold);font-size:15px}
+footer .cl a.lk::after{content:"\2190";margin-inline-start:auto;color:var(--gold)}
+footer .cl a:active{background:rgba(216,182,106,.08)}
+.cp{color:#a39878}
+@media(max-width:960px){
+ footer .w{grid-template-columns:1fr 1fr;gap:28px 20px;padding-top:32px;padding-bottom:24px}
+ footer .w>div:first-child,footer .w>div:last-child{grid-column:1/-1}
+ footer .w>div:last-child{border-top:1px solid #2a2417;padding-top:24px}
+ footer h2{font-size:21px;margin-bottom:6px}
+}
+@media(max-width:900px){
+ /* المساحة المحجوزة للشريط السفلي صارت داخل الفوتر الأسود بدل شريط كريمي تحته */
+ body{padding-bottom:0}
+ .cp{padding-bottom:calc(14px + 84px + env(safe-area-inset-bottom,0px))}
+ .toast{max-width:calc(100vw - 24px);white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;border-radius:14px}
+}
+
+/* ===== v19: تحسينات تجربة الاستخدام ===== */
+button,a,select,summary,.b{touch-action:manipulation;-webkit-tap-highlight-color:rgba(110,29,43,.14)}
+.bar2 .b.wcta{flex:1;background:var(--wa);border-color:var(--wa);color:#fff;justify-content:center;gap:10px;padding:14px 18px}
+.bar2 .cb{flex:none;width:56px;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:2px;display:grid;place-items:center}
+.up{position:fixed;inset-inline-end:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--acc);box-shadow:0 4px 14px rgba(0,0,0,.2);display:grid;place-items:center;z-index:45;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;padding:0}
+.up.on{opacity:1;pointer-events:auto;transform:none}
+@media(min-width:901px){.up{bottom:24px;inset-inline-end:24px}}
+@media(prefers-reduced-motion:reduce){.up{transition:none}}
+.sheet>div,.full{overscroll-behavior:contain}
+@media(hover:none){.card:hover{box-shadow:none;border-color:var(--line)}.tile:hover div{border-color:var(--line)}}
+@media(max-width:900px){
+ /* 16px يمنع تكبير الصفحة تلقائيًا عند الضغط على الحقول في iOS */
+ input,textarea,select,.search input{font-size:16px!important}
+ select{min-height:44px}
+ .fb,.rel2 a{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -420,12 +464,13 @@ footer .cl a>span:only-child{grid-column:1/-1;text-align:start}
   <div><h2>سجاد النافع</h2><p>مؤسسة عبدالعزيز النافع لبيع جميع أنواع السجاد في الرياض. مبيعات أونلاين وتوصيل فوري داخل الرياض وشحن لباقي المدن.</p></div>
   <div><h2>التصنيفات</h2><ul id="fc"></ul></div>
   <div><h2>معلومات</h2><ul><li><a href="#about">من نحن</a></li><li><a href="#sizes">دليل المقاسات</a></li><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#shipping">الشحن والتوصيل</a></li><li><a href="#returns">الاستبدال والاسترجاع</a></li><li><a href="#privacy">سياسة الخصوصية</a></li><li><a href="#terms">الشروط والأحكام</a></li><li><a href="#contact">تواصل معنا</a></li></ul></div>
-  <div><h2>تواصل معنا</h2><ul class="cl"><li><a class="wal" target="_blank" rel="noopener"><span>واتساب</span><span class="ltr" dir="ltr">+966 50 959 8818</span></a></li><li><a href="https://instagram.com/alnafecarpets" target="_blank" rel="noopener"><span>إنستغرام</span><span class="ltr" dir="ltr">@alnafecarpets</span></a></li><li><a href="https://www.facebook.com/share/1CmLCniqdd/" target="_blank" rel="noopener"><span>فيسبوك</span><span>سجاد النافع</span></a></li><li><a href="https://www.tiktok.com/@alnafe_carpets" target="_blank" rel="noopener"><span>تيك توك</span><span class="ltr" dir="ltr">@alnafe_carpets</span></a></li><li><a href="https://www.snapchat.com/@alnafe_carpets" target="_blank" rel="noopener"><span>سناب شات</span><span class="ltr" dir="ltr">@alnafe_carpets</span></a></li><li><a href="https://linkfly.to/41125gwpk6q" target="_blank" rel="noopener"><span>كل روابطنا</span></a></li><li><a href="mailto:alnafecarpets@gmail.com"><span>البريد</span><span class="ltr" dir="ltr">alnafecarpets@gmail.com</span></a></li><li>شارع أسد السنة، الرياض</li></ul></div>
+  <div><h2>تواصل معنا</h2><ul class="cl"><li><a class="wal" target="_blank" rel="noopener"><span>واتساب</span><span class="ltr" dir="ltr">+966 50 959 8818</span></a></li><li><a href="https://instagram.com/alnafecarpets" target="_blank" rel="noopener"><span>إنستغرام</span><span class="ltr" dir="ltr">@alnafecarpets</span></a></li><li><a href="https://www.facebook.com/share/1CmLCniqdd/" target="_blank" rel="noopener"><span>فيسبوك</span><span>سجاد النافع</span></a></li><li><a href="https://www.tiktok.com/@alnafe_carpets" target="_blank" rel="noopener"><span>تيك توك</span><span class="ltr" dir="ltr">@alnafe_carpets</span></a></li><li><a href="https://www.snapchat.com/@alnafe_carpets" target="_blank" rel="noopener"><span>سناب شات</span><span class="ltr" dir="ltr">@alnafe_carpets</span></a></li><li><a class="lk" href="https://linkfly.to/41125gwpk6q" target="_blank" rel="noopener"><span>كل روابطنا</span></a></li><li><a href="mailto:alnafecarpets@gmail.com"><span>البريد</span><span class="ltr" dir="ltr">alnafecarpets@gmail.com</span></a></li><li class="fa"><span>العنوان</span><span>شارع أسد السنة، الرياض</span></li></ul></div>
  </div>
  <div class="cp">© 2026 سجاد النافع · مؤسسة عبدالعزيز النافع</div>
 </footer>
 <div role="region" aria-label="واتساب"><a class="fab wal dsk" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/></svg></a></div>
 <div class="bar2" id="bar2" role="region" aria-label="اختصارات الطلب"></div>
+<button class="up" id="up" type="button" aria-label="العودة للأعلى"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div id="ov"></div>
 <div id="tt"></div>
 <script>
@@ -510,7 +555,7 @@ function navbar(){
  $('#fc').innerHTML=CATS.map(c=>`<li><button data-c="${c[0]}" data-go="1">${c[1]}</button></li>`).join('');
  $$('.links a').forEach(a=>a.removeAttribute('aria-current'));
  const k=r==='page'?route().k:{home:'home',product:'cat',contact:'contact'}[r],e=k&&$(`.links a[data-l="${k}"]`);if(e)e.setAttribute('aria-current','page');
- $('#bar2').innerHTML=`<button class="b acc${cnt()?'':' em'}" data-sc style="border-radius:2px"><span>السلة${cnt()?' ('+cnt()+')':''}</span><span>${cnt()?n(tot())+' ر.س':'فارغة'}</span></button><a class="wb wal" target="_blank" rel="noopener" href="${wa('السلام عليكم، أريد الاستفسار عن السجاد')}" aria-label="تواصل عبر واتساب">${ic.w}</a>`;
+ $('#bar2').innerHTML=!cnt()?`<a class="b wcta wal" target="_blank" rel="noopener" href="${wa('السلام عليكم، أريد الاستفسار عن السجاد')}">${ic.w}<span>اسأل عبر واتساب</span></a><button class="cb" data-sc aria-label="السلة، فارغة"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></button>`:`<button class="b acc${cnt()?'':' em'}" data-sc style="border-radius:2px"><span>السلة${cnt()?' ('+cnt()+')':''}</span><span>${cnt()?n(tot())+' ر.س':'فارغة'}</span></button><a class="wb wal" target="_blank" rel="noopener" href="${wa('السلام عليكم، أريد الاستفسار عن السجاد')}" aria-label="تواصل عبر واتساب">${ic.w}</a>`;
 }
 function grid(){const l=filtered();return {l,h:l.length?l.map(card).join(''):'<div class="empty"><b>لا توجد منتجات مطابقة</b>جرّب تغيير الفلاتر أو كلمة البحث.<br><br><button class="b acc" data-clr>عرض كل المنتجات</button></div>'}}
 function home(){
@@ -756,6 +801,12 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.so!==undefi
 $('#sf').addEventListener('submit',e=>e.preventDefault());$('#sf2').addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mob()){if(S.menu){S.menu=false;render(true)}else if(S.fo){S.fo=false;render(true)}else if(route().v==='product'||route().v==='cart')location.hash='#catalog'}});
 render();
+</script>
+<script>
+(()=>{const u=document.getElementById('up');if(!u)return;let t=0;
+const set=()=>{t=0;u.classList.toggle('on',scrollY>900)};
+addEventListener('scroll',()=>{t||(t=requestAnimationFrame(set))},{passive:true});
+u.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));set()})();
 </script>
 </body>
 </html>
